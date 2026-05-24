@@ -1,0 +1,41 @@
+# Build results
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code optional
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet packages
+packages/
+
+# Environment / secrets
+.env
+*.env
+appsettings.Production.json
+appsettings.*.local.json
+
+# SQL Server local database files
+*.mdf
+*.ldf
+
+# Test results
+TestResults/
+coverage/
