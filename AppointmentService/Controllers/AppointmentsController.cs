@@ -169,6 +169,36 @@ namespace AppointmentService.Controllers
         [HttpPost]
         public async Task<ActionResult<AppointmentResponse>> CreateAppointment(AppointmentRequest request)
         {
+            var appointmentDateTime = request.AppointmentDate.ToDateTime(request.AppointmentTime);
+
+            if (appointmentDateTime <= DateTime.Now)
+            {
+                return BadRequest("Không thể đặt lịch trong quá khứ.");
+            }
+
+            var validTimes = new List<TimeOnly>
+            {
+                new TimeOnly(8, 0),
+                new TimeOnly(8, 30),
+                new TimeOnly(9, 0),
+                new TimeOnly(9, 30),
+                new TimeOnly(10, 0),
+                new TimeOnly(10, 30),
+                new TimeOnly(11, 0),
+
+                new TimeOnly(13, 0),
+                new TimeOnly(13, 30),
+                new TimeOnly(14, 0),
+                new TimeOnly(14, 30),
+                new TimeOnly(15, 0),
+                new TimeOnly(15, 30),
+                new TimeOnly(16, 0)
+            };
+
+            if (!validTimes.Contains(request.AppointmentTime))
+            {
+                return BadRequest("Giờ khám không hợp lệ. Vui lòng chọn giờ trong khung 08:00-11:00 hoặc 13:00-16:00, cách nhau 30 phút.");
+            }
             var patientExists = await PatientExistsAsync(request.PatientId);
 
             if (!patientExists)
@@ -259,6 +289,21 @@ namespace AppointmentService.Controllers
 
             await _context.SaveChangesAsync();
 
+            string notificationTitle = "Cập nhật lịch khám";
+            string notificationMessage = request.Status switch
+            {
+                "Confirmed" => $"Lịch khám của bạn vào ngày {appointment.AppointmentDate} lúc {appointment.AppointmentTime} đã được xác nhận.",
+                "Completed" => $"Lịch khám của bạn vào ngày {appointment.AppointmentDate} lúc {appointment.AppointmentTime} đã hoàn thành.",
+                "Cancelled" => $"Lịch khám của bạn vào ngày {appointment.AppointmentDate} lúc {appointment.AppointmentTime} đã bị hủy.",
+                _ => $"Lịch khám của bạn đã được cập nhật trạng thái thành {appointment.Status}."
+            };
+
+            await CreateNotificationAsync(
+                appointment.PatientId,
+                notificationTitle,
+                notificationMessage
+            );
+
             var response = new AppointmentResponse
             {
                 Id = appointment.Id,
@@ -292,6 +337,12 @@ namespace AppointmentService.Controllers
             appointment.Status = "Cancelled";
 
             await _context.SaveChangesAsync();
+
+            await CreateNotificationAsync(
+                appointment.PatientId,
+                "Hủy lịch khám",
+                $"Lịch khám của bạn vào ngày {appointment.AppointmentDate} lúc {appointment.AppointmentTime} đã được hủy."
+            );
 
             var response = new AppointmentResponse
             {

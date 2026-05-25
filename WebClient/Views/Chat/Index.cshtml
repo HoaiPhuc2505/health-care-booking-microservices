@@ -1,0 +1,103 @@
+﻿@model WebClient.Models.ChatPageViewModel
+
+@{
+    ViewData["Title"] = "Chat tư vấn";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="page-title mb-1">Chat với nhân viên tư vấn</h2>
+            <p class="section-subtitle mb-0">
+                Gửi câu hỏi để được hỗ trợ trước khi đặt lịch khám.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-primary mt-3 mt-md-0"
+           asp-controller="Doctors"
+           asp-action="Index">
+            Xem bác sĩ
+        </a>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow-sm border-0 chat-card">
+                <div class="card-header bg-primary text-white p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center me-3"
+                             style="width: 44px; height: 44px; font-size: 20px;">
+                            💬
+                        </div>
+
+                        <div>
+                            <h5 class="mb-0">Tư vấn trực tuyến</h5>
+                            <small>Hội thoại của @Model.UserFullName</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body chat-body">
+                    @if (Model.Messages == null || !Model.Messages.Any())
+                    {
+                        <div class="text-center py-5">
+                            <div class="fs-1 mb-3">💬</div>
+                            <h5>Bạn chưa có tin nhắn nào</h5>
+                            <p class="text-muted mb-0">
+                                Hãy gửi câu hỏi để nhân viên tư vấn hỗ trợ bạn.
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var message in Model.Messages)
+                        {
+                            var isPatient = message.SenderRole == "Patient";
+
+                            <div class="d-flex mb-3 @(isPatient ? "justify-content-end" : "justify-content-start")">
+                                <div class="chat-bubble @(isPatient ? "chat-bubble-user" : "chat-bubble-admin")">
+                                    <div class="fw-bold small mb-1">
+                                        @(isPatient ? "Bạn" : "Nhân viên tư vấn")
+                                    </div>
+
+                                    <div>@message.Message</div>
+
+                                    <div class="chat-time mt-2">
+                                        @message.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div class="card-footer bg-white p-3">
+                    <form asp-controller="Chat" asp-action="Send" method="post">
+                        <input type="hidden" asp-for="UserId" />
+
+                        <div class="input-group">
+                            <input asp-for="NewMessage"
+                                   class="form-control"
+                                   placeholder="Nhập nội dung cần tư vấn..." />
+
+                            <button class="btn btn-primary px-4" type="submit">
+                                Gửi
+                            </button>
+                        </div>
+
+                        <div class="form-text">
+                            Nhân viên tư vấn sẽ phản hồi trong thời gian sớm nhất.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

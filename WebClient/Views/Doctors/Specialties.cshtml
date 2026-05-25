@@ -1,0 +1,69 @@
+﻿@model List<WebClient.Models.SpecialtyViewModel>
+
+@{
+    ViewData["Title"] = "Danh sách chuyên khoa";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="page-title mb-1">Danh sách chuyên khoa</h2>
+            <p class="section-subtitle mb-0">
+                Lựa chọn chuyên khoa phù hợp với nhu cầu thăm khám của bạn.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-secondary mt-3 mt-md-0"
+           asp-controller="Doctors"
+           asp-action="Index">
+            Xem tất cả bác sĩ
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Chưa có chuyên khoa nào trong hệ thống.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var specialty in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm doctor-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3"
+                                     style="width: 56px; height: 56px; font-size: 24px;">
+                                    +
+                                </div>
+
+                                <div>
+                                    <h5 class="card-title mb-1">@specialty.Name</h5>
+                                    <span class="badge bg-light text-success">
+                                        Chuyên khoa
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p class="text-muted" style="min-height: 96px;">
+                                @specialty.Description
+                            </p>
+
+                            <div class="mt-3">
+                                <a class="btn btn-primary w-100"
+                                   asp-controller="Doctors"
+                                   asp-action="BySpecialty"
+                                   asp-route-id="@specialty.Id">
+                                    Xem bác sĩ thuộc chuyên khoa
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

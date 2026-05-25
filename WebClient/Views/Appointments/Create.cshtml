@@ -1,0 +1,100 @@
+﻿@model WebClient.Models.AppointmentCreateViewModel
+
+@{
+    ViewData["Title"] = "Đặt lịch khám";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 64px; height: 64px; font-size: 28px;">
+                            📅
+                        </div>
+
+                        <h2 class="page-title mb-1">Đặt lịch khám</h2>
+                        <p class="section-subtitle mb-0">
+                            Vui lòng chọn ngày, giờ khám và nhập lý do cần tư vấn.
+                        </p>
+                    </div>
+
+                    <div class="alert alert-primary">
+                        <strong>Bác sĩ:</strong> @Model.DoctorName
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input type="hidden" asp-for="DoctorId" />
+                        <input type="hidden" asp-for="DoctorName" />
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentDate" class="form-label fw-semibold">Ngày khám</label>
+                            <input asp-for="AppointmentDate"
+                                   type="date"
+                                   class="form-control"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentTime" class="form-label fw-semibold">Giờ khám</label>
+                            <select asp-for="AppointmentTime" class="form-select">
+                                <option value="08:00:00">08:00</option>
+                                <option value="08:30:00">08:30</option>
+                                <option value="09:00:00">09:00</option>
+                                <option value="09:30:00">09:30</option>
+                                <option value="10:00:00">10:00</option>
+                                <option value="10:30:00">10:30</option>
+                                <option value="11:00:00">11:00</option>
+                                <option value="13:00:00">13:00</option>
+                                <option value="13:30:00">13:30</option>
+                                <option value="14:00:00">14:00</option>
+                                <option value="14:30:00">14:30</option>
+                                <option value="15:00:00">15:00</option>
+                                <option value="15:30:00">15:30</option>
+                                <option value="16:00:00">16:00</option>
+                            </select>
+                            <div class="form-text">
+                                Khung giờ hỗ trợ: 08:00 - 11:00 và 13:00 - 16:00.
+                            </div>
+                            <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Reason" class="form-label fw-semibold">Lý do khám</label>
+                            <textarea asp-for="Reason"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Ví dụ: Đau đầu, khám tổng quát, tư vấn tim mạch..."></textarea>
+                            <span asp-validation-for="Reason" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Xác nhận đặt lịch
+                            </button>
+
+                            <a class="btn btn-outline-secondary"
+                               asp-controller="Doctors"
+                               asp-action="Index">
+                                Quay lại danh sách bác sĩ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3">
+                <strong>Lưu ý:</strong> Lịch hẹn sẽ ở trạng thái chờ xác nhận. Admin sẽ xác nhận hoặc cập nhật trạng thái lịch khám.
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

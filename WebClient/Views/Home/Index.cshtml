@@ -1,0 +1,236 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Trang chủ";
+
+    var fullName = Context.Session.GetString("FullName");
+    var role = Context.Session.GetString("Role");
+}
+
+<div class="container mt-4">
+    <section class="healthcare-hero mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <span class="badge bg-light text-primary mb-3">
+                    HealthCare Booking System
+                </span>
+
+                <h1 class="display-5 fw-bold mb-3">
+                    Đặt lịch khám nhanh chóng, tiện lợi và an toàn
+                </h1>
+
+                <p class="fs-5 mb-4">
+                    Hệ thống hỗ trợ bệnh nhân xem chuyên khoa, chọn bác sĩ,
+                    đặt lịch khám, thanh toán trực tuyến và nhận thông báo lịch hẹn.
+                </p>
+
+                @if (string.IsNullOrWhiteSpace(fullName))
+                {
+                    <a class="btn btn-light btn-lg me-2"
+                       asp-controller="Account"
+                       asp-action="Register">
+                        Đăng ký ngay
+                    </a>
+
+                    <a class="btn btn-outline-light btn-lg"
+                       asp-controller="Account"
+                       asp-action="Login">
+                        Đăng nhập
+                    </a>
+                }
+                else
+                {
+                    <a class="btn btn-light btn-lg me-2"
+                       asp-controller="Doctors"
+                       asp-action="Index">
+                        Đặt lịch khám
+                    </a>
+
+                    <a class="btn btn-outline-light btn-lg"
+                       asp-controller="Appointments"
+                       asp-action="MyAppointments">
+                        Lịch hẹn của tôi
+                    </a>
+                }
+            </div>
+
+            <div class="col-md-5 mt-4 mt-md-0">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 text-dark">
+                        <h5 class="fw-bold mb-3">Dịch vụ nổi bật</h5>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="me-3 fs-3">👨‍⚕️</div>
+                            <div>
+                                <strong>Đội ngũ bác sĩ</strong>
+                                <div class="text-muted small">
+                                    Quản lý bác sĩ theo từng chuyên khoa.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="me-3 fs-3">📅</div>
+                            <div>
+                                <strong>Đặt lịch trực tuyến</strong>
+                                <div class="text-muted small">
+                                    Chọn ngày, giờ và bác sĩ phù hợp.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="me-3 fs-3">💳</div>
+                            <div>
+                                <strong>Thanh toán</strong>
+                                <div class="text-muted small">
+                                    Hỗ trợ thanh toán giả lập và VNPay sandbox.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start">
+                            <div class="me-3 fs-3">💬</div>
+                            <div>
+                                <strong>Tư vấn trực tuyến</strong>
+                                <div class="text-muted small">
+                                    Người dùng có thể chat với nhân viên tư vấn.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="text-center mb-4">
+            <h2 class="page-title">Quy trình đặt lịch</h2>
+            <p class="section-subtitle">
+                Chỉ với vài bước đơn giản, bệnh nhân có thể đặt lịch khám phù hợp.
+            </p>
+        </div>
+
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <div class="stat-card h-100">
+                    <div class="fs-1 mb-2">1️⃣</div>
+                    <h5>Chọn chuyên khoa</h5>
+                    <p class="text-muted mb-0">
+                        Xem danh sách chuyên khoa đang hỗ trợ.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="stat-card h-100">
+                    <div class="fs-1 mb-2">2️⃣</div>
+                    <h5>Chọn bác sĩ</h5>
+                    <p class="text-muted mb-0">
+                        Xem thông tin bác sĩ, phòng khám và trạng thái.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="stat-card h-100">
+                    <div class="fs-1 mb-2">3️⃣</div>
+                    <h5>Đặt lịch</h5>
+                    <p class="text-muted mb-0">
+                        Chọn ngày giờ hợp lệ và nhập lý do khám.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="stat-card h-100">
+                    <div class="fs-1 mb-2">4️⃣</div>
+                    <h5>Theo dõi</h5>
+                    <p class="text-muted mb-0">
+                        Nhận thông báo, thanh toán và theo dõi lịch hẹn.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4>Chuyên khoa</h4>
+                        <p class="text-muted">
+                            Xem các chuyên khoa như Tim mạch, Da liễu, Nhi khoa,
+                            Tai mũi họng, Sản phụ khoa và nhiều chuyên khoa khác.
+                        </p>
+                        <a class="btn btn-outline-primary"
+                           asp-controller="Doctors"
+                           asp-action="Specialties">
+                            Xem chuyên khoa
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4>Bác sĩ</h4>
+                        <p class="text-muted">
+                            Xem danh sách bác sĩ, chuyên khoa phụ trách,
+                            phòng khám, số điện thoại và mô tả chuyên môn.
+                        </p>
+                        <a class="btn btn-outline-primary"
+                           asp-controller="Doctors"
+                           asp-action="Index">
+                            Xem bác sĩ
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4>Chat tư vấn</h4>
+                        <p class="text-muted">
+                            Gửi câu hỏi cho nhân viên tư vấn để được hỗ trợ
+                            trước khi lựa chọn bác sĩ hoặc đặt lịch khám.
+                        </p>
+                        <a class="btn btn-outline-primary"
+                           asp-controller="Chat"
+                           asp-action="Index">
+                            Chat ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @if (role == "Admin")
+    {
+        <section class="mb-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <div>
+                            <h3 class="mb-1">Khu vực quản trị</h3>
+                            <p class="text-muted mb-0">
+                                Quản lý dữ liệu hệ thống và theo dõi tình hình lịch hẹn.
+                            </p>
+                        </div>
+
+                        <a class="btn btn-dark mt-3 mt-md-0"
+                           asp-controller="AdminDashboard"
+                           asp-action="Index">
+                            Vào Dashboard Admin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+</div>

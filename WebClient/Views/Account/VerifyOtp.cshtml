@@ -1,0 +1,71 @@
+﻿@model WebClient.Models.OtpViewModel
+
+@{
+    ViewData["Title"] = "Xác thực OTP";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 auth-card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-warning text-dark d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 64px; height: 64px; font-size: 28px;">
+                            🔑
+                        </div>
+
+                        <h2 class="page-title mb-1">Xác thực 2 lớp</h2>
+                        <p class="section-subtitle mb-0">
+                            Nhập mã OTP để hoàn tất đăng nhập.
+                        </p>
+                    </div>
+
+                    @if (TempData["DemoOtpCode"] != null)
+                    {
+                        <div class="alert alert-info text-center">
+                            <div class="small text-muted mb-1">OTP demo</div>
+                            <strong style="font-size: 24px; letter-spacing: 4px;">
+                                @TempData["DemoOtpCode"]
+                            </strong>
+                        </div>
+                    }
+
+                    <form asp-action="VerifyOtp" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="OtpCode" class="form-label fw-semibold">Mã OTP</label>
+                            <input asp-for="OtpCode"
+                                   class="form-control text-center"
+                                   maxlength="6"
+                                   placeholder="Nhập mã 6 số"
+                                   style="font-size: 22px; letter-spacing: 6px;" />
+                            <span asp-validation-for="OtpCode" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Xác nhận OTP
+                        </button>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <a asp-controller="Account" asp-action="Login">
+                            Quay lại đăng nhập
+                        </a>
+                    </div>
+
+                    <hr />
+
+                    <p class="text-muted mb-0 small">
+                        Đây là OTP giả lập phục vụ demo. Khi triển khai thực tế, OTP có thể được gửi qua email, SMS hoặc ứng dụng xác thực.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

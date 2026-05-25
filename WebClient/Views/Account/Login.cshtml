@@ -1,0 +1,116 @@
+﻿@model WebClient.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 auth-card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 64px; height: 64px; font-size: 28px;">
+                            🔐
+                        </div>
+
+                        <h2 class="page-title mb-1">Đăng nhập</h2>
+                        <p class="section-subtitle mb-0">
+                            Truy cập hệ thống đặt lịch khám sức khỏe.
+                        </p>
+                    </div>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Nhập email của bạn" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold">Mật khẩu</label>
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Nhập mật khẩu" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Đăng nhập
+                        </button>
+                    </form>
+
+                    <div class="my-4 d-flex align-items-center">
+                        <hr class="flex-grow-1" />
+                        <span class="px-3 text-muted small">hoặc</span>
+                        <hr class="flex-grow-1" />
+                    </div>
+
+                    <a class="btn btn-outline-danger w-100"
+                       asp-controller="Account"
+                       asp-action="GoogleLogin">
+                        Đăng nhập với Google
+                    </a>
+
+                    <div class="mt-4 text-center">
+                        <span class="text-muted">Chưa có tài khoản?</span>
+                        <a asp-controller="Account" asp-action="Register">
+                            Đăng ký ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="healthcare-hero h-100">
+                <h2 class="fw-bold mb-3">Chào mừng trở lại</h2>
+                <p class="mb-4">
+                    Đăng nhập để đặt lịch khám, theo dõi trạng thái lịch hẹn,
+                    thanh toán và nhận thông báo từ hệ thống.
+                </p>
+
+                <div class="bg-white text-dark rounded-4 p-4">
+                    <div class="mb-3">
+                        <strong>✓ Xác thực OTP</strong>
+                        <div class="text-muted small">Tăng cường bảo mật khi đăng nhập.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>✓ Đăng nhập Google</strong>
+                        <div class="text-muted small">Hỗ trợ đăng nhập nhanh bằng tài khoản Google.</div>
+                    </div>
+
+                    <div>
+                        <strong>✓ Quản lý lịch hẹn</strong>
+                        <div class="text-muted small">Theo dõi toàn bộ lịch khám ngay trên WebClient.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

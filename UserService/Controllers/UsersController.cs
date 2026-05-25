@@ -170,5 +170,28 @@ namespace UserService.Controllers
 
             return Ok("Xóa người dùng thành công.");
         }
+
+        [HttpGet("email/{email}")]
+        public async Task<ActionResult<UserResponse>> GetUserByEmail(string email)
+        {
+            var user = await _context.Users
+                .Where(u => u.Email == email)
+                .Select(u => new UserResponse
+                {
+                    Id = u.Id,
+                    FullName = u.FullName,
+                    Email = u.Email,
+                    Phone = u.Phone,
+                    Role = u.Role
+                })
+                .FirstOrDefaultAsync();
+
+            if (user == null)
+            {
+                return NotFound("Không tìm thấy người dùng.");
+            }
+
+            return Ok(user);
+        }
     }
 }

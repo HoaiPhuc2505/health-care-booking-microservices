@@ -1,0 +1,104 @@
+﻿@model List<WebClient.Models.NotificationViewModel>
+
+@{
+    ViewData["Title"] = "Thông báo của tôi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="page-title mb-1">Thông báo của tôi</h2>
+            <p class="section-subtitle mb-0">
+                Theo dõi các thông báo về lịch khám, thanh toán và cập nhật trạng thái.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-primary mt-3 mt-md-0"
+           asp-controller="Appointments"
+           asp-action="MyAppointments">
+            Xem lịch hẹn
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center p-5">
+                <div class="fs-1 mb-3">🔔</div>
+                <h4>Bạn chưa có thông báo nào</h4>
+                <p class="text-muted mb-0">
+                    Các thông báo về lịch hẹn sẽ được hiển thị tại đây.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var notification in Model)
+            {
+                <div class="col-lg-6 mb-3">
+                    <div class="card shadow-sm border-0 notification-card h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h5 class="fw-bold mb-1">@notification.Title</h5>
+                                    <small class="text-muted">
+                                        @notification.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </small>
+                                </div>
+
+                                @if (!notification.IsRead)
+                                {
+                                    <span class="badge bg-danger">Mới</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Đã đọc</span>
+                                }
+                            </div>
+
+                            <p class="text-muted mb-3">
+                                @notification.Message
+                            </p>
+
+                            <div class="d-flex gap-2 flex-wrap">
+                                @if (!notification.IsRead)
+                                {
+                                    <a class="btn btn-sm btn-outline-primary"
+                                       asp-controller="Notifications"
+                                       asp-action="MarkAsRead"
+                                       asp-route-id="@notification.Id">
+                                        Đánh dấu đã đọc
+                                    </a>
+                                }
+
+                                <a class="btn btn-sm btn-outline-danger"
+                                   asp-controller="Notifications"
+                                   asp-action="Delete"
+                                   asp-route-id="@notification.Id"
+                                   onclick="return confirm('Bạn có chắc muốn xóa thông báo này không?');">
+                                    Xóa
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

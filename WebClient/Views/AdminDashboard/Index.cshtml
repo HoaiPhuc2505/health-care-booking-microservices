@@ -1,0 +1,233 @@
+﻿@model WebClient.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard Admin";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="p-4 rounded-3 shadow-sm bg-dark text-white">
+                <h2 class="mb-2">Dashboard Admin</h2>
+                <p class="mb-0">
+                    Tổng quan hệ thống đặt lịch khám sức khỏe theo kiến trúc Microservice.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Tổng chuyên khoa</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalSpecialties</h2>
+                        </div>
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; font-size: 24px;">
+                            +
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <a class="btn btn-sm btn-outline-primary"
+                           asp-controller="AdminSpecialties"
+                           asp-action="Index">
+                            Quản lý chuyên khoa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Tổng bác sĩ</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalDoctors</h2>
+                        </div>
+                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; font-size: 24px;">
+                            ✓
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <a class="btn btn-sm btn-outline-success"
+                           asp-controller="AdminDoctors"
+                           asp-action="Index">
+                            Quản lý bác sĩ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Tổng lịch hẹn</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalAppointments</h2>
+                        </div>
+                        <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; font-size: 24px;">
+                            #
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <a class="btn btn-sm btn-outline-dark"
+                           asp-controller="AdminAppointments"
+                           asp-action="Index">
+                            Quản lý lịch hẹn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-1">Chờ xác nhận</p>
+                    <h3 class="text-warning fw-bold">@Model.PendingAppointments</h3>
+                    <span class="badge bg-warning text-dark">Pending</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-1">Đã xác nhận</p>
+                    <h3 class="text-primary fw-bold">@Model.ConfirmedAppointments</h3>
+                    <span class="badge bg-primary">Confirmed</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-1">Đã hoàn thành</p>
+                    <h3 class="text-success fw-bold">@Model.CompletedAppointments</h3>
+                    <span class="badge bg-success">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-1">Đã hủy</p>
+                    <h3 class="text-secondary fw-bold">@Model.CancelledAppointments</h3>
+                    <span class="badge bg-secondary">Cancelled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-7 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Biểu đồ trạng thái lịch hẹn</h5>
+                </div>
+
+                <div class="card-body">
+                    <canvas id="appointmentStatusChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Quản trị nhanh</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-primary"
+                           asp-controller="AdminAppointments"
+                           asp-action="Index">
+                            Quản lý lịch hẹn
+                        </a>
+
+                        <a class="btn btn-success"
+                           asp-controller="AdminDoctors"
+                           asp-action="Index">
+                            Quản lý bác sĩ
+                        </a>
+
+                        <a class="btn btn-outline-primary"
+                           asp-controller="AdminSpecialties"
+                           asp-action="Index">
+                            Quản lý chuyên khoa
+                        </a>
+
+                        <a class="btn btn-outline-secondary"
+                           asp-controller="Home"
+                           asp-action="Index">
+                            Quay về trang chủ
+                        </a>
+                    </div>
+
+                    <hr />
+
+                    <p class="text-muted mb-0">
+                        Dashboard lấy dữ liệu thông qua ApiGateway và các microservice:
+                        DoctorService, AppointmentService.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const pending = @Model.PendingAppointments;
+        const confirmed = @Model.ConfirmedAppointments;
+        const completed = @Model.CompletedAppointments;
+        const cancelled = @Model.CancelledAppointments;
+
+        const ctx = document.getElementById('appointmentStatusChart');
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Chờ xác nhận', 'Đã xác nhận', 'Đã hoàn thành', 'Đã hủy'],
+                datasets: [{
+                    label: 'Số lịch hẹn',
+                    data: [pending, confirmed, completed, cancelled],
+                    backgroundColor: [
+                        '#ffc107',
+                        '#0d6efd',
+                        '#198754',
+                        '#6c757d'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+}

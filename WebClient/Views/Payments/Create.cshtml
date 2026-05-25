@@ -1,0 +1,84 @@
+﻿@model WebClient.Models.PaymentCreateViewModel
+
+@{
+    ViewData["Title"] = "Thanh toán lịch khám";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 64px; height: 64px; font-size: 28px;">
+                            💳
+                        </div>
+
+                        <h2 class="page-title mb-1">Thanh toán lịch khám</h2>
+                        <p class="section-subtitle mb-0">
+                            Chọn phương thức thanh toán phù hợp để hoàn tất giao dịch.
+                        </p>
+                    </div>
+
+                    <div class="payment-summary mb-4">
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span class="text-muted">Mã lịch hẹn</span>
+                            <strong>#@Model.AppointmentId</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span class="text-muted">Phí khám</span>
+                            <strong>@Model.Amount.ToString("N0") VNĐ</strong>
+                        </div>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input type="hidden" asp-for="AppointmentId" />
+                        <input type="hidden" asp-for="UserId" />
+                        <input type="hidden" asp-for="Amount" />
+
+                        <div class="mb-4">
+                            <label asp-for="PaymentMethod" class="form-label fw-semibold">
+                                Phương thức thanh toán
+                            </label>
+
+                            <select asp-for="PaymentMethod" class="form-select">
+                                <option value="FakePayment">Thanh toán giả lập</option>
+                                <option value="VNPay">VNPay Sandbox</option>
+                                <option value="MoMo">MoMo giả lập</option>
+                                <option value="Cash">Thanh toán tại quầy</option>
+                            </select>
+
+                            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                Xác nhận thanh toán
+                            </button>
+
+                            <a class="btn btn-outline-secondary"
+                               asp-controller="Appointments"
+                               asp-action="MyAppointments">
+                                Quay lại lịch hẹn
+                            </a>
+                        </div>
+                    </form>
+
+                    <hr />
+
+                    <p class="text-muted mb-0 small">
+                        Hệ thống hỗ trợ thanh toán giả lập và VNPay sandbox phục vụ demo đồ án.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

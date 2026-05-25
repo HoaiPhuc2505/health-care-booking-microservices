@@ -1,0 +1,177 @@
+﻿@model List<WebClient.Models.AppointmentViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý lịch hẹn";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="page-title mb-1">Quản lý lịch hẹn</h2>
+            <p class="section-subtitle mb-0">
+                Theo dõi, xác nhận, hoàn thành hoặc hủy lịch hẹn trong hệ thống.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-dark mt-3 mt-md-0"
+           asp-controller="AdminDashboard"
+           asp-action="Index">
+            Về Dashboard
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center p-5">
+                <div class="fs-1 mb-3">📅</div>
+                <h4>Chưa có lịch hẹn nào</h4>
+                <p class="text-muted mb-0">
+                    Khi bệnh nhân đặt lịch, dữ liệu sẽ hiển thị tại đây.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã lịch</th>
+                            <th>Bệnh nhân</th>
+                            <th>Bác sĩ</th>
+                            <th>Thời gian khám</th>
+                            <th>Lý do</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th style="width: 190px;">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var appointment in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>#@appointment.Id</strong>
+                                </td>
+
+                                <td>
+                                    <strong>@appointment.PatientName</strong>
+                                    <br />
+                                    <small class="text-muted">Mã: @appointment.PatientId</small>
+                                </td>
+
+                                <td>
+                                    <strong>@appointment.DoctorName</strong>
+                                    <br />
+                                    <small class="text-muted">Mã: @appointment.DoctorId</small>
+                                </td>
+
+                                <td>
+                                    <strong>@appointment.AppointmentDate</strong>
+                                    <br />
+                                    <small class="text-muted">@appointment.AppointmentTime</small>
+                                </td>
+
+                                <td>
+                                    <div class="admin-reason-box">
+                                        @appointment.Reason
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @if (appointment.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                    }
+                                    else if (appointment.Status == "Confirmed")
+                                    {
+                                        <span class="badge bg-primary">Đã xác nhận</span>
+                                    }
+                                    else if (appointment.Status == "Completed")
+                                    {
+                                        <span class="badge bg-success">Đã hoàn thành</span>
+                                    }
+                                    else if (appointment.Status == "Cancelled")
+                                    {
+                                        <span class="badge bg-secondary">Đã hủy</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-dark">@appointment.Status</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <small>
+                                        @appointment.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </small>
+                                </td>
+
+                                <td>
+                                    @if (appointment.Status == "Pending")
+                                    {
+                                        <a class="btn btn-sm btn-primary mb-1"
+                                           asp-controller="AdminAppointments"
+                                           asp-action="Confirm"
+                                           asp-route-id="@appointment.Id">
+                                            Xác nhận
+                                        </a>
+
+                                        <a class="btn btn-sm btn-outline-danger mb-1"
+                                           asp-controller="AdminAppointments"
+                                           asp-action="Cancel"
+                                           asp-route-id="@appointment.Id"
+                                           onclick="return confirm('Bạn có chắc muốn hủy lịch hẹn này không?');">
+                                            Hủy
+                                        </a>
+                                    }
+                                    else if (appointment.Status == "Confirmed")
+                                    {
+                                        <a class="btn btn-sm btn-success mb-1"
+                                           asp-controller="AdminAppointments"
+                                           asp-action="Complete"
+                                           asp-route-id="@appointment.Id">
+                                            Hoàn thành
+                                        </a>
+
+                                        <a class="btn btn-sm btn-outline-danger mb-1"
+                                           asp-controller="AdminAppointments"
+                                           asp-action="Cancel"
+                                           asp-route-id="@appointment.Id"
+                                           onclick="return confirm('Bạn có chắc muốn hủy lịch hẹn này không?');">
+                                            Hủy
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">
+                                            Không khả dụng
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

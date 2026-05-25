@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Kết quả thanh toán VNPay";
+
+    var status = ViewBag.Status as string;
+    var isSuccess = status == "Success";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    @if (isSuccess)
+                    {
+                        <div class="alert alert-success">
+                            <h4>Thanh toán VNPay thành công</h4>
+                            <p class="mb-0">Giao dịch của bạn đã được xử lý thành công.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-danger">
+                            <h4>Thanh toán VNPay thất bại</h4>
+                            <p class="mb-0">Giao dịch không thành công hoặc đã bị hủy.</p>
+                        </div>
+                    }
+
+                    <div class="text-start mt-3">
+                        <p>
+                            <strong>Mã thanh toán:</strong> @ViewBag.PaymentId
+                        </p>
+
+                        <p>
+                            <strong>Trạng thái:</strong> @ViewBag.Status
+                        </p>
+
+                        <p>
+                            <strong>Mã giao dịch:</strong> @ViewBag.TransactionCode
+                        </p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a class="btn btn-primary"
+                           asp-controller="Payments"
+                           asp-action="MyPayments">
+                            Xem lịch sử thanh toán
+                        </a>
+
+                        <a class="btn btn-outline-secondary"
+                           asp-controller="Appointments"
+                           asp-action="MyAppointments">
+                            Quay lại lịch hẹn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

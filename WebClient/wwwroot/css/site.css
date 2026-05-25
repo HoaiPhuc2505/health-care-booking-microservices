@@ -1,0 +1,318 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+:root {
+    --primary-color: #0d6efd;
+    --primary-dark: #084298;
+    --secondary-color: #20c997;
+    --light-bg: #f4f8fb;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-soft: #e5e7eb;
+}
+
+html {
+    font-size: 15px;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-main);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: var(--primary-color) !important;
+    }
+
+.main-container {
+    min-height: calc(100vh - 220px);
+    padding-bottom: 40px;
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+}
+
+    .card.shadow-sm {
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    border: none;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #198754, #157347);
+    border: none;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bb2d3b);
+    border: none;
+}
+
+.page-title {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.healthcare-hero {
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+    color: white;
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 0 12px 32px rgba(13, 110, 253, 0.25);
+}
+
+    .healthcare-hero h1 {
+        font-weight: 800;
+    }
+
+.stat-card {
+    border-radius: 18px;
+    background: white;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+    .stat-card .stat-number {
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+.doctor-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .doctor-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14) !important;
+    }
+
+.badge {
+    border-radius: 999px;
+    padding: 7px 10px;
+}
+
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .table thead {
+        background-color: #eef5ff;
+    }
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: var(--border-soft);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+    }
+
+.auth-card {
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.footer {
+    position: static !important;
+    width: 100%;
+    background: white;
+    border-top: 1px solid var(--border-soft);
+    margin-top: 48px;
+    line-height: normal;
+    white-space: normal;
+}
+.doctor-card .card-title {
+    font-weight: 700;
+}
+
+.doctor-card p {
+    line-height: 1.6;
+}
+
+.doctor-card .border-bottom {
+    border-color: #edf2f7 !important;
+}
+
+.doctor-card .badge.bg-info {
+    background-color: #cff4fc !important;
+}
+
+.specialty-icon,
+.doctor-icon {
+    flex-shrink: 0;
+}
+.appointment-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .appointment-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    }
+
+.payment-summary {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.admin-table thead th {
+    font-weight: 700;
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+    .admin-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+.admin-reason-box {
+    max-width: 240px;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.auth-card {
+    overflow: hidden;
+}
+
+    .auth-card .form-label {
+        color: #374151;
+    }
+
+    .auth-card input {
+        min-height: 46px;
+    }
+
+    .auth-card .btn-lg {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .auth-card hr {
+        opacity: 0.15;
+    }
+
+.chat-card {
+    overflow: hidden;
+}
+
+.chat-body {
+    height: 460px;
+    overflow-y: auto;
+    background: #f8fafc;
+    padding: 24px;
+}
+
+.chat-bubble {
+    max-width: 72%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    line-height: 1.5;
+}
+
+.chat-bubble-user {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-admin {
+    background: white;
+    color: #1f2937;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-bubble-admin-dark {
+    background: #111827;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-user-light {
+    background: white;
+    color: #1f2937;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-time {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.notification-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .notification-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    }

@@ -1,0 +1,64 @@
+﻿@model WebClient.Models.SpecialtyRequestViewModel
+
+@{
+    ViewData["Title"] = "Thêm chuyên khoa";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 64px; height: 64px; font-size: 28px;">
+                            🏥
+                        </div>
+
+                        <h2 class="page-title mb-1">Thêm chuyên khoa</h2>
+                        <p class="section-subtitle mb-0">
+                            Tạo chuyên khoa mới để phân loại bác sĩ trong hệ thống.
+                        </p>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">Tên chuyên khoa</label>
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Ví dụ: Tim mạch, Da liễu, Nhi khoa..." />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-semibold">Mô tả</label>
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Nhập mô tả ngắn về chuyên khoa..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Lưu chuyên khoa
+                            </button>
+
+                            <a class="btn btn-outline-secondary"
+                               asp-controller="AdminSpecialties"
+                               asp-action="Index">
+                                Quay lại danh sách
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

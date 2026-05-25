@@ -1,0 +1,88 @@
+﻿@model List<WebClient.Models.AdminChatUserViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý chat tư vấn";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="page-title mb-1">Quản lý chat tư vấn</h2>
+            <p class="section-subtitle mb-0">
+                Xem danh sách người dùng đã gửi tin nhắn và phản hồi tư vấn.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-dark mt-3 mt-md-0"
+           asp-controller="AdminDashboard"
+           asp-action="Index">
+            Về Dashboard
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center p-5">
+                <div class="fs-1 mb-3">💬</div>
+                <h4>Chưa có hội thoại nào</h4>
+                <p class="text-muted mb-0">
+                    Khi bệnh nhân gửi tin nhắn tư vấn, danh sách sẽ hiển thị tại đây.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã người dùng</th>
+                            <th>Người dùng</th>
+                            <th>Email</th>
+                            <th style="width: 160px;">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>#@user.UserId</strong>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                             style="width: 42px; height: 42px;">
+                                            U
+                                        </div>
+
+                                        <div>
+                                            <strong>@user.FullName</strong>
+                                            <div class="text-muted small">Bệnh nhân</div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>@user.Email</td>
+
+                                <td>
+                                    <a class="btn btn-sm btn-primary"
+                                       asp-controller="Chat"
+                                       asp-action="Conversation"
+                                       asp-route-userId="@user.UserId">
+                                        Xem hội thoại
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

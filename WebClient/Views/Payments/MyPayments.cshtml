@@ -1,0 +1,111 @@
+﻿@model List<WebClient.Models.PaymentViewModel>
+
+@{
+    ViewData["Title"] = "Lịch sử thanh toán";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="page-title mb-1">Lịch sử thanh toán</h2>
+            <p class="section-subtitle mb-0">
+                Theo dõi các giao dịch thanh toán lịch khám của bạn.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-primary mt-3 mt-md-0"
+           asp-controller="Appointments"
+           asp-action="MyAppointments">
+            Xem lịch hẹn
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center p-5">
+                <div class="fs-1 mb-3">💳</div>
+                <h4>Bạn chưa có giao dịch thanh toán nào</h4>
+                <p class="text-muted">
+                    Các giao dịch thanh toán lịch khám sẽ được hiển thị tại đây.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Lịch hẹn</th>
+                            <th>Số tiền</th>
+                            <th>Phương thức</th>
+                            <th>Trạng thái</th>
+                            <th>Mã tham chiếu</th>
+                            <th>Ngày tạo</th>
+                            <th>Ngày thanh toán</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var payment in Model)
+                        {
+                            <tr>
+                                <td>#@payment.Id</td>
+                                <td>#@payment.AppointmentId</td>
+                                <td>
+                                    <strong>@payment.Amount.ToString("N0") VNĐ</strong>
+                                </td>
+                                <td>@payment.PaymentMethod</td>
+                                <td>
+                                    @if (payment.Status == "Success")
+                                    {
+                                        <span class="badge bg-success">Thành công</span>
+                                    }
+                                    else if (payment.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">Đang chờ</span>
+                                    }
+                                    else if (payment.Status == "Failed")
+                                    {
+                                        <span class="badge bg-danger">Thất bại</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@payment.Status</span>
+                                    }
+                            </td>
+                            <td>
+                                <small>@payment.TransactionCode</small>
+                            </td>
+                            <td>@payment.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @(payment.PaidAt.HasValue
+                                                            ? payment.PaidAt.Value.ToString("dd/MM/yyyy HH:mm")
+                                                            : "Chưa thanh toán")
+                        </td>
+                    </tr>
+                                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
